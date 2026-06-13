@@ -1,0 +1,83 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+
+    <table name="venbhas_imageoptimiser_queue" resource="default" engine="innodb"
+           comment="Venbhas ImageOptimiser Queue">
+        <column xsi:type="int" name="entity_id" unsigned="true" nullable="false" identity="true"
+                comment="Entity ID"/>
+        <column xsi:type="varchar" name="file_path" nullable="false" length="512"
+                comment="File path relative to pub/media/"/>
+        <column xsi:type="int" name="original_size" unsigned="true" nullable="false" default="0"
+                comment="Original file size in bytes"/>
+        <column xsi:type="smallint" name="original_width" unsigned="true" nullable="false" default="0"
+                comment="Original width in px"/>
+        <column xsi:type="smallint" name="original_height" unsigned="true" nullable="false" default="0"
+                comment="Original height in px"/>
+        <column xsi:type="varchar" name="webp_status" nullable="false" length="32" default="pending"
+                comment="WebP generation status"/>
+        <column xsi:type="varchar" name="avif_status" nullable="false" length="32" default="pending"
+                comment="AVIF generation status"/>
+        <column xsi:type="varchar" name="status" nullable="false" length="32" default="pending"
+                comment="Composite status"/>
+        <column xsi:type="text" name="failure_reason" nullable="true"
+                comment="Failure reason"/>
+        <column xsi:type="varchar" name="config_hash" nullable="false" length="32" default=""
+                comment="MD5 of breakpoints + quality settings at time of last processing"/>
+        <column xsi:type="timestamp" name="queued_at" on_update="false" nullable="false"
+                default="CURRENT_TIMESTAMP" comment="Queued at"/>
+        <column xsi:type="timestamp" name="processed_at" on_update="false" nullable="true"
+                comment="Processed at"/>
+
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="entity_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="VENBHAS_IMAGEOPTIMISER_QUEUE_FILE_PATH">
+            <column name="file_path"/>
+        </constraint>
+
+        <index referenceId="VENBHAS_IMAGEOPTIMISER_QUEUE_STATUS" indexType="btree">
+            <column name="status"/>
+        </index>
+    </table>
+
+    <table name="venbhas_imageoptimiser_variant" resource="default" engine="innodb"
+           comment="Venbhas ImageOptimiser Variants">
+        <column xsi:type="int" name="entity_id" unsigned="true" nullable="false" identity="true"
+                comment="Entity ID"/>
+        <column xsi:type="int" name="queue_item_id" unsigned="true" nullable="false"
+                comment="Queue item ID"/>
+        <column xsi:type="smallint" name="width" unsigned="true" nullable="false"
+                comment="Configured generation width in px"/>
+        <column xsi:type="varchar" name="format" nullable="false" length="4"
+                comment="jpeg, png, webp, or avif"/>
+        <column xsi:type="varchar" name="file_path" nullable="false" length="512"
+                comment="Generated file path relative to pub/media/"/>
+        <column xsi:type="int" name="file_size" unsigned="true" nullable="true"
+                comment="File size in bytes; null until status = done"/>
+        <column xsi:type="varchar" name="status" nullable="false" length="32" default="pending"
+                comment="Status"/>
+        <column xsi:type="text" name="failure_reason" nullable="true"
+                comment="Failure reason"/>
+        <column xsi:type="timestamp" name="processed_at" on_update="false" nullable="true"
+                comment="Processed at"/>
+
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="entity_id"/>
+        </constraint>
+        <constraint xsi:type="unique"
+                    referenceId="VENBHAS_IMAGEOPTIMISER_VARIANT_QUEUE_ITEM_ID_WIDTH_FORMAT">
+            <column name="queue_item_id"/>
+            <column name="width"/>
+            <column name="format"/>
+        </constraint>
+        <constraint xsi:type="foreign"
+                    referenceId="VENBHAS_IMAGEOPTIMISER_VARIANT_QUEUE_ITEM_ID_QUEUE_ENTITY_ID"
+                    table="venbhas_imageoptimiser_variant"
+                    column="queue_item_id"
+                    referenceTable="venbhas_imageoptimiser_queue"
+                    referenceColumn="entity_id"
+                    onDelete="CASCADE"/>
+    </table>
+
+</schema>

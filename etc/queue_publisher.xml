@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework-message-queue:etc/queue_publisher.xsd">
+    <publisher topic="venbhas.imageoptimiser.generate">
+        <connection name="amqp" exchange="magento" disabled="false"/>
+        <connection name="db" exchange="magento" disabled="true"/>
+    </publisher>
+</config>

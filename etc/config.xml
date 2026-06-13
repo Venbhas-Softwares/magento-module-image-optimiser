@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <venbhas_imageoptimiser>
+            <general>
+                <enabled>1</enabled>
+                <generate_webp>1</generate_webp>
+                <generate_avif>1</generate_avif>
+                <webp_quality>85</webp_quality>
+                <avif_quality>60</avif_quality>
+                <enable_picture_tags>1</enable_picture_tags>
+                <generation_widths>240,480,768</generation_widths>
+            </general>
+            <sizes>
+                <catalog_product_small_image>(max-width: 767px) calc(50vw - 16px), 240px</catalog_product_small_image>
+                <catalog_product_thumbnail>75px</catalog_product_thumbnail>
+                <catalog_product_image>(max-width: 767px) calc(100vw - 30px), 300px</catalog_product_image>
+                <category_page_grid>100vw</category_page_grid>
+            </sizes>
+        </venbhas_imageoptimiser>
+    </default>
+</config>

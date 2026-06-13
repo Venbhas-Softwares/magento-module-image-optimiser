@@ -1,0 +1,43 @@
+{
+    "venbhas_imageoptimiser_queue": {
+        "column": {
+            "entity_id": true,
+            "file_path": true,
+            "original_size": true,
+            "original_width": true,
+            "original_height": true,
+            "webp_status": true,
+            "avif_status": true,
+            "status": true,
+            "failure_reason": true,
+            "config_hash": true,
+            "queued_at": true,
+            "processed_at": true
+        },
+        "index": {
+            "VENBHAS_IMAGEOPTIMISER_QUEUE_STATUS": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "VENBHAS_IMAGEOPTIMISER_QUEUE_FILE_PATH": true
+        }
+    },
+    "venbhas_imageoptimiser_variant": {
+        "column": {
+            "entity_id": true,
+            "queue_item_id": true,
+            "width": true,
+            "format": true,
+            "file_path": true,
+            "file_size": true,
+            "status": true,
+            "failure_reason": true,
+            "processed_at": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "VENBHAS_IMAGEOPTIMISER_VARIANT_QUEUE_ITEM_ID_WIDTH_FORMAT": true,
+            "FK_4BBFC78771A9056991B8927869218251": true
+        }
+    }
+}

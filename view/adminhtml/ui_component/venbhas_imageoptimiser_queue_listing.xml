@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<listing xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+
+    <argument name="data" xsi:type="array">
+        <item name="js_config" xsi:type="array">
+            <item name="provider" xsi:type="string">
+                venbhas_imageoptimiser_queue_listing.venbhas_imageoptimiser_queue_listing_data_source
+            </item>
+        </item>
+    </argument>
+
+    <settings>
+        <spinner>venbhas_imageoptimiser_queue_columns</spinner>
+        <deps>
+            <dep>venbhas_imageoptimiser_queue_listing.venbhas_imageoptimiser_queue_listing_data_source</dep>
+        </deps>
+    </settings>
+
+    <dataSource name="venbhas_imageoptimiser_queue_listing_data_source"
+                component="Magento_Ui/js/grid/provider">
+        <settings>
+            <storageConfig>
+                <param name="indexField" xsi:type="string">entity_id</param>
+            </storageConfig>
+            <updateUrl path="mui/index/render"/>
+        </settings>
+        <aclResource>Venbhas_ImageOptimiser::queue</aclResource>
+        <dataProvider class="Magento\Framework\View\Element\UiComponent\DataProvider\DataProvider"
+                      name="venbhas_imageoptimiser_queue_listing_data_source">
+            <settings>
+                <requestFieldName>id</requestFieldName>
+                <primaryFieldName>entity_id</primaryFieldName>
+            </settings>
+        </dataProvider>
+    </dataSource>
+
+    <listingToolbar name="listing_top">
+        <settings>
+            <sticky>true</sticky>
+        </settings>
+        <bookmark name="bookmarks"/>
+        <columnsControls name="columns_controls"/>
+        <filters name="listing_filters">
+            <settings>
+                <templates>
+                    <filters>
+                        <select>
+                            <param name="template" xsi:type="string">ui/grid/filters/elements/ui-select</param>
+                            <param name="component" xsi:type="string">Magento_Ui/js/form/element/ui-select</param>
+                        </select>
+                    </filters>
+                </templates>
+            </settings>
+        </filters>
+        <massaction name="listing_massaction">
+            <action name="retry">
+                <settings>
+                    <url path="venbhas_imageoptimiser/queue/massRetry"/>
+                    <type>retry</type>
+                    <label translate="true">Retry Selected</label>
+                    <confirm>
+                        <message translate="true">Re-queue the selected items for regeneration?</message>
+                        <title translate="true">Retry Selected</title>
+                    </confirm>
+                </settings>
+            </action>
+            <action name="regenerate_all">
+                <settings>
+                    <url path="venbhas_imageoptimiser/queue/regenerateAll"/>
+                    <type>regenerate_all</type>
+                    <label translate="true">Regenerate All</label>
+                    <confirm>
+                        <message translate="true">Re-queue ALL items in the queue for regeneration regardless of status?</message>
+                        <title translate="true">Regenerate All</title>
+                    </confirm>
+                </settings>
+            </action>
+        </massaction>
+        <paging name="listing_paging"/>
+    </listingToolbar>
+
+    <columns name="venbhas_imageoptimiser_queue_columns">
+        <settings>
+            <editorConfig>
+                <param name="enabled" xsi:type="boolean">false</param>
+            </editorConfig>
+        </settings>
+
+        <selectionsColumn name="ids" sortOrder="0">
+            <settings>
+                <indexField>entity_id</indexField>
+            </settings>
+        </selectionsColumn>
+
+        <column name="entity_id" sortOrder="10">
+            <settings>
+                <filter>textRange</filter>
+                <label translate="true">ID</label>
+                <visible>false</visible>
+            </settings>
+        </column>
+
+        <column name="file_path" sortOrder="20">
+            <settings>
+                <filter>text</filter>
+                <label translate="true">File Path</label>
+                <bodyTmpl>ui/grid/cells/text</bodyTmpl>
+            </settings>
+        </column>
+
+        <column name="original_size" sortOrder="30"
+                class="Venbhas\ImageOptimiser\Ui\Component\Listing\Column\FileSize">
+            <settings>
+                <filter>textRange</filter>
+                <label translate="true">Original</label>
+            </settings>
+        </column>
+
+        <column name="variant_count" sortOrder="40">
+            <settings>
+                <filter>textRange</filter>
+                <label translate="true">Variants</label>
+            </settings>
+        </column>
+
+        <column name="webp_total_size" sortOrder="50"
+                class="Venbhas\ImageOptimiser\Ui\Component\Listing\Column\FileSize">
+            <settings>
+                <filter>textRange</filter>
+                <label translate="true">WebP Total</label>
+            </settings>
+        </column>
+
+        <column name="avif_total_size" sortOrder="60"
+                class="Venbhas\ImageOptimiser\Ui\Component\Listing\Column\FileSize">
+            <settings>
+                <filter>textRange</filter>
+                <label translate="true">AVIF Total</label>
+            </settings>
+        </column>
+
+        <column name="status" sortOrder="70">
+            <settings>
+                <filter>select</filter>
+                <options class="Venbhas\ImageOptimiser\Ui\Component\Listing\Column\StatusOptions"/>
+                <label translate="true">Status</label>
+                <sorting>asc</sorting>
+            </settings>
+        </column>
+
+        <column name="webp_status" sortOrder="75">
+            <settings>
+                <filter>text</filter>
+                <label translate="true">WebP</label>
+            </settings>
+        </column>
+
+        <column name="avif_status" sortOrder="76">
+            <settings>
+                <filter>text</filter>
+                <label translate="true">AVIF</label>
+            </settings>
+        </column>
+
+        <column name="failure_reason" sortOrder="80">
+            <settings>
+                <filter>text</filter>
+                <label translate="true">Failure Reason</label>
+                <bodyTmpl>ui/grid/cells/text</bodyTmpl>
+            </settings>
+        </column>
+
+        <column name="queued_at"
+                class="Magento\Ui\Component\Listing\Columns\Date"
+                component="Magento_Ui/js/grid/columns/date"
+                sortOrder="85">
+            <settings>
+                <filter>dateRange</filter>
+                <dataType>date</dataType>
+                <label translate="true">Queued</label>
+            </settings>
+        </column>
+
+        <column name="processed_at"
+                class="Magento\Ui\Component\Listing\Columns\Date"
+                component="Magento_Ui/js/grid/columns/date"
+                sortOrder="90">
+            <settings>
+                <filter>dateRange</filter>
+                <dataType>date</dataType>
+                <label translate="true">Last Processed</label>
+            </settings>
+        </column>
+
+        <actionsColumn name="actions"
+                       class="Venbhas\ImageOptimiser\Ui\Component\Listing\Column\Actions"
+                       sortOrder="200">
+            <settings>
+                <indexField>entity_id</indexField>
+                <label translate="true">Actions</label>
+            </settings>
+        </actionsColumn>
+    </columns>
+</listing>

@@ -1,0 +1,121 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="venbhas" translate="label" sortOrder="400">
+            <label>Venbhas</label>
+        </tab>
+
+        <section id="venbhas_imageoptimiser" translate="label" type="text" sortOrder="10"
+                 showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Image Optimiser</label>
+            <tab>venbhas</tab>
+            <resource>Venbhas_ImageOptimiser::config</resource>
+
+            <group id="general" translate="label" type="text" sortOrder="10"
+                   showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>General</label>
+
+                <field id="enabled" translate="label" type="select" sortOrder="10"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable Module</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+
+                <field id="generate_webp" translate="label comment" type="select" sortOrder="20"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Generate WebP</label>
+                    <comment>Always available via PHP GD extension.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+
+                <field id="generate_avif" translate="label comment" type="select" sortOrder="30"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Generate AVIF</label>
+                    <comment>Requires ImageMagick. Silently skipped if ImageMagick is not installed.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+
+                <field id="webp_quality" translate="label comment" type="text" sortOrder="40"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>WebP Quality</label>
+                    <comment>0–100. Default: 85.</comment>
+                    <validate>validate-digits validate-digits-range digits-range-0-100</validate>
+                    <depends>
+                        <field id="enabled">1</field>
+                        <field id="generate_webp">1</field>
+                    </depends>
+                </field>
+
+                <field id="avif_quality" translate="label comment" type="text" sortOrder="50"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>AVIF Quality</label>
+                    <comment>0–100. Default: 60.</comment>
+                    <validate>validate-digits validate-digits-range digits-range-0-100</validate>
+                    <depends>
+                        <field id="enabled">1</field>
+                        <field id="generate_avif">1</field>
+                    </depends>
+                </field>
+
+                <field id="enable_picture_tags" translate="label comment" type="select" sortOrder="60"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable &amp;lt;picture&amp;gt; Tags</label>
+                    <comment>Disable only if using Nginx/Apache/LiteSpeed content negotiation exclusively.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+
+                <field id="generation_widths" translate="label comment" type="text" sortOrder="70"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Generation Widths (px)</label>
+                    <comment>Comma-separated pixel widths. Default: 240,480,768.</comment>
+                    <validate>validate-no-empty</validate>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+            </group>
+
+            <group id="sizes" translate="label comment" type="text" sortOrder="20"
+                   showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Responsive Sizes per Image Role</label>
+                <comment>HTML sizes attribute for each role. Controls which srcset source the browser fetches.</comment>
+
+                <field id="catalog_product_small_image" translate="label" type="text" sortOrder="10"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Product Small Image</label>
+                </field>
+
+                <field id="catalog_product_thumbnail" translate="label" type="text" sortOrder="20"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Product Thumbnail</label>
+                </field>
+
+                <field id="catalog_product_image" translate="label" type="text" sortOrder="30"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Product Base Image</label>
+                </field>
+
+                <field id="category_page_grid" translate="label" type="text" sortOrder="40"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Category Grid Image</label>
+                </field>
+            </group>
+
+            <group id="server_config" translate="label" type="text" sortOrder="30"
+                   showInDefault="1" showInWebsite="0" showInStore="0">
+                <label>Web Server Configuration</label>
+                <frontend_model>Venbhas\ImageOptimiser\Block\Adminhtml\System\Config\ServerConfig</frontend_model>
+            </group>
+        </section>
+    </system>
+</config>

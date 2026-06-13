@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="Venbhas_ImageOptimiser::imageoptimiser_queue"
+             title="Image Optimiser by Venbhas"
+             module="Venbhas_ImageOptimiser"
+             sortOrder="100"
+             parent="Magento_MediaGalleryUi::media"
+             action="venbhas_imageoptimiser/queue/index"
+             resource="Venbhas_ImageOptimiser::queue"/>
+    </menu>
+</config>
